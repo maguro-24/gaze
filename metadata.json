@@ -1,0 +1,7 @@
+{
+  "uuid": "eyeswitch@local",
+  "name": "Eye Monitor Switcher",
+  "description": "Lets the eye-tracking app focus the top window on a given monitor (D-Bus: org.eyeswitch.Focus).",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "version": 1
+}
