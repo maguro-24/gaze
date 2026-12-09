@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaze</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<style>body{margin:0;background:#161616}a{color:#e8b04b}a:hover{color:#f4d08c}
+@keyframes screen{0%,45%{border-color:#e8b04b;background:#222018;box-shadow:0 0 48px rgba(232,176,75,.35)}50%,95%{border-color:#444444;background:transparent;box-shadow:none}100%{border-color:#e8b04b;background:#222018;box-shadow:0 0 48px rgba(232,176,75,.35)}}
+@keyframes type{0%,5%{width:0}40%,100%{width:var(--n)}}
+@keyframes typing{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+.tabs>input{position:absolute;opacity:0}
+.p1{display:flex;flex-direction:column;gap:48px}.p2{display:none}
+#t2:checked~.p1{display:none}#t2:checked~.p2{display:block}
+#t1:checked~.bar label[for=t1],#t2:checked~.bar label[for=t2]{border-bottom-color:#e8b04b !important}
+#t1:focus-visible~.bar label[for=t1],#t2:focus-visible~.bar label[for=t2]{outline:2px solid #f4d08c}
+@media (max-width:1127px){.uml{zoom:.85}}
+@media (max-width:966px){.uml{zoom:.65}}
+@media (max-width:750px){.uml{zoom:.5}}
+@media (prefers-reduced-motion:reduce){.screen,.screen span{animation:none !important}}</style>
+</head>
+<body>
+<div style="background: #161616; color: #eef1f6; font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh">
+<main style="max-width: 1128px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: clamp(32px, 6vw, 48px); font-weight: 600; line-height: 1.15">Look at a screen.<br>Start typing.</h1>
+<p style="margin: 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #bbbbbb">Gaze uses your webcam to move keyboard focus to whichever monitor you’re looking at.</p>
+<a href="https://github.com/maguro-24/multimonitorfocustracker" style="display: inline-block; padding: 16px 28px; border-radius: 8px; background: #e8b04b; color: #161616; font-weight: 600; text-decoration: none">View on GitHub</a>
+</header>
+<div class="tabs" style="display: flex; flex-direction: column; gap: 48px">
+<input type="radio" name="tab" id="t1" checked="checked"><input type="radio" name="tab" id="t2">
+<div class="bar" style="display: flex; gap: 24px; border-bottom: 1px solid #444444"><label for="t1" style="padding: 12px 4px; cursor: pointer; border-bottom: 2px solid transparent">Overview</label><label for="t2" style="padding: 12px 4px; cursor: pointer; border-bottom: 2px solid transparent">Features</label></div>
+<div class="p1">
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="screen" style="flex: 1 1 280px; height: 240px; box-sizing: border-box; border: 2px solid #444444; border-radius: 12px; overflow: hidden; font: 14px/28px monospace; animation: screen 8s infinite">
+<div style="padding: 4px 16px; border-bottom: 1px solid #444444">● terminal</div>
+<div style="padding: 12px 16px"><div style="color: #bbbbbb">$ git add .</div><div style="color: #bbbbbb">$ git commit -m "add glow"</div><div style="display: flex; white-space: pre">$ <span style="display: inline-block; overflow: hidden; width: 20ch; --n: 20ch; animation: type 8s steps(20) infinite">git push origin main</span><span style="opacity: 0; animation: typing 8s infinite">▌</span></div></div>
+</div>
+<div class="screen" style="flex: 1 1 280px; height: 240px; box-sizing: border-box; border: 2px solid #e8b04b; background: #222018; border-radius: 12px; overflow: hidden; font: 14px/28px monospace; animation: screen 8s -4s infinite">
+<div style="padding: 4px 16px; border-bottom: 1px solid #444444">● chat</div>
+<div style="padding: 12px 16px"><div style="color: #bbbbbb">Sam: lunch at noon?</div><div style="color: #bbbbbb">Sam: the usual place</div><div style="display: flex; white-space: pre">You: <span style="display: inline-block; overflow: hidden; width: 12ch; --n: 12ch; animation: type 8s steps(12) -4s infinite">sounds good!</span><span style="animation: typing 8s -4s infinite">▌</span></div></div>
+</div>
+</div>
+<section style="max-width: 640px; line-height: 1.6"><h2 style="font-size: 20px">The problem</h2><p>With two monitors, your eyes move faster than your keyboard focus. You look over at the other screen, start typing, and the words land in the window you just left.</p><p>Fixing it means reaching for the mouse or Alt-Tabbing every time you switch. This app moves focus to the screen you’re looking at, so you can just type.</p></section>
+
+<section style="max-width: 640px; line-height: 1.6"><h2 style="font-size: 20px">What you need</h2><ul style="margin: 0; padding-left: 20px"><li>Linux and Python 3</li><li>A regular webcam</li><li>GNOME 45–50 for focus switching. Other desktops aren’t supported yet.</li></ul></section>
+<section style="max-width: 1080px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: clamp(36px, 7vw, 56px)">How it works</h2>
+<ol style="margin: 0; padding-left: 24px">
+<li style="padding: 24px 0; border-top: 1px solid #444444"><h3 style="margin: 0 0 8px; font-size: 22px">Set up</h3><p style="margin: 0; color: #bbbbbb; line-height: 1.6">Run <code>./setup.sh</code> once, then <code>./run.sh</code>. On GNOME with Wayland, log out and back in once so the helper extension loads.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #444444"><h3 style="margin: 0 0 8px; font-size: 22px">Calibrate</h3><p style="margin: 0; color: #bbbbbb; line-height: 1.6">The setup window finds your monitors. Look at five dots on each one so it learns how you look at that screen.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #444444"><h3 style="margin: 0 0 8px; font-size: 22px">Track</h3><p style="margin: 0; color: #bbbbbb; line-height: 1.6">MediaPipe finds your face in the webcam feed. The app reads where your irises sit and how your head is turned and tilted.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #444444"><h3 style="margin: 0 0 8px; font-size: 22px">Decide</h3><p style="margin: 0; color: #bbbbbb; line-height: 1.6">Each reading is smoothed and compared with your calibration. Focus moves only when another monitor clearly wins for a quarter of a second, and blinks are skipped.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #444444"><h3 style="margin: 0 0 8px; font-size: 22px">Switch</h3><p style="margin: 0; color: #bbbbbb; line-height: 1.6">A small GNOME Shell extension focuses the most recently used window on that monitor.</p></li>
+</ol>
+</section>
+<section style="max-width: 1080px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: clamp(36px, 7vw, 56px)">Class diagram</h2>
+<div style="overflow-x: auto"><div class="uml" style="position: relative; width: 1080px; height: 540px">
+<div style="position: absolute; left: 300px; top: 100px; width: 90px; height: 0px; border-top: 2px dashed #bbbbbb"></div>
+<div style="position: absolute; left: 298px; top: 91px; font: 14px/18px monospace; color: #bbbbbb">◀</div>
+<div style="position: absolute; left: 320px; top: 76px; font: 14px/18px monospace; color: #bbbbbb">uses</div>
+<div style="position: absolute; left: 690px; top: 100px; width: 90px; height: 0px; border-top: 2px solid #bbbbbb"></div>
+<div style="position: absolute; left: 690px; top: 92px; font: 14px/18px monospace; color: #bbbbbb">◆</div>
+<div style="position: absolute; left: 716px; top: 76px; font: 14px/18px monospace; color: #bbbbbb">0..1</div>
+<div style="position: absolute; left: 540px; top: 200px; width: 0px; height: 140px; border-left: 2px solid #bbbbbb"></div>
+<div style="position: absolute; left: 534px; top: 200px; font: 14px/18px monospace; color: #bbbbbb">◆</div>
+<div style="position: absolute; left: 430px; top: 200px; width: 0px; height: 70px; border-left: 2px solid #bbbbbb"></div>
+<div style="position: absolute; left: 150px; top: 270px; width: 280px; height: 0px; border-top: 2px solid #bbbbbb"></div>
+<div style="position: absolute; left: 150px; top: 270px; width: 0px; height: 70px; border-left: 2px solid #bbbbbb"></div>
+<div style="position: absolute; left: 424px; top: 200px; font: 14px/18px monospace; color: #bbbbbb">◆</div>
+<div style="position: absolute; left: 300px; top: 440px; width: 90px; height: 0px; border-top: 2px solid #bbbbbb"></div>
+<div style="position: absolute; left: 298px; top: 431px; font: 14px/18px monospace; color: #bbbbbb">◀</div>
+<div style="position: absolute; left: 316px; top: 416px; font: 14px/18px monospace; color: #bbbbbb">model</div>
+<div style="position: absolute; left: 930px; top: 200px; width: 0px; height: 140px; border-left: 2px dashed #bbbbbb"></div>
+<div style="position: absolute; left: 924px; top: 324px; font: 14px/18px monospace; color: #bbbbbb">▼</div>
+<div style="position: absolute; left: 942px; top: 260px; font: 14px/18px monospace; color: #bbbbbb">D-Bus</div>
+<div style="position: absolute; left: 0px; top: 0px; width: 300px; height: 200px; box-sizing: border-box; border: 2px solid #e8b04b; border-radius: 8px; background: #222018; padding: 12px; font: 14px/22px monospace"><span>«module»<br><b>gaze_core</b><br><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">CONFIG_FILE</span><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">extract_features()<br>detect_monitors()<br>save_config()<br>load_config()</span></span></div>
+<div style="position: absolute; left: 390px; top: 0px; width: 300px; height: 200px; box-sizing: border-box; border: 2px solid #e8b04b; border-radius: 8px; background: #222018; padding: 12px; font: 14px/22px monospace"><span><b>App</b><br><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">monitors<br>model, clf<br>backend, landmarker</span><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">tick()<br>start_calibration()<br>open_camera()</span></span></div>
+<div style="position: absolute; left: 780px; top: 0px; width: 300px; height: 200px; box-sizing: border-box; border: 2px solid #e8b04b; border-radius: 8px; background: #222018; padding: 12px; font: 14px/22px monospace"><span><b>GnomeBackend</b><br><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">last_result</span><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">list_monitors()<br>check()<br>focus_monitor_async()</span></span></div>
+<div style="position: absolute; left: 0px; top: 340px; width: 300px; height: 200px; box-sizing: border-box; border: 2px solid #e8b04b; border-radius: 8px; background: #222018; padding: 12px; font: 14px/22px monospace"><span><b>GazeModel</b><br><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">means<br>vars</span><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">set_from_samples()<br>distances()<br>ready()</span></span></div>
+<div style="position: absolute; left: 390px; top: 340px; width: 300px; height: 200px; box-sizing: border-box; border: 2px solid #e8b04b; border-radius: 8px; background: #222018; padding: 12px; font: 14px/22px monospace"><span><b>StableClassifier</b><br><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">model, smooth<br>current, candidate</span><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">update()<br>reset()</span></span></div>
+<div style="position: absolute; left: 780px; top: 340px; width: 300px; height: 200px; box-sizing: border-box; border: 2px solid #e8b04b; border-radius: 8px; background: #222018; padding: 12px; font: 14px/22px monospace"><span>«GNOME, JavaScript»<br><b>EyeSwitchExtension</b><br><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">_dbus</span><span style="display: block; border-top: 1px solid #444444; margin-top: 6px; padding-top: 6px">ListMonitors()<br>FocusMonitor()<br>enable(), disable()</span></span></div>
+</div></div>
+<p style="margin: 0; color: #bbbbbb">◆ owns · dashed line: depends on or calls</p>
+</section>
+</div>
+<div class="p2" style="max-width: 640px; line-height: 1.6"><h2 style="font-size: 20px; margin: 24px 0 4px">Follows your eyes</h2><p style="margin: 0; color: #bbbbbb">Look at a screen and the window you last used there gets focus.</p><h2 style="font-size: 20px; margin: 24px 0 4px">Learns how you sit</h2><p style="margin: 0; color: #bbbbbb">A short calibration with dots on each monitor tunes it to you.</p><h2 style="font-size: 20px; margin: 24px 0 4px">Doesn’t jump around</h2><p style="margin: 0; color: #bbbbbb">Blinks and quick glances are ignored.</p><h2 style="font-size: 20px; margin: 24px 0 4px">Easy to turn off</h2><p style="margin: 0; color: #bbbbbb">Focus switching has its own checkbox in the app window.</p><h2 style="font-size: 20px; margin: 24px 0 4px">Works on Wayland</h2><p style="margin: 0; color: #bbbbbb">A small GNOME extension handles the window switching.</p></div>
+</div>
+</main>
+</div>
+</body>
+</html>
