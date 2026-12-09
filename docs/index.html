@@ -31,15 +31,17 @@
 <input type="radio" name="tab" id="t1" checked="checked"><input type="radio" name="tab" id="t2">
 <div class="bar" style="display: flex; gap: 24px; border-bottom: 1px solid #444444"><label for="t1" style="padding: 12px 4px; cursor: pointer; border-bottom: 2px solid transparent">Overview</label><label for="t2" style="padding: 12px 4px; cursor: pointer; border-bottom: 2px solid transparent">Features</label></div>
 <div class="p1">
-<div aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 20px">
-<div class="screen" style="flex: 1 1 280px; height: 240px; box-sizing: border-box; border: 2px solid #444444; border-radius: 12px; overflow: hidden; font: 14px/28px monospace; animation: screen 8s infinite">
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 40px 48px">
+<div class="monitor" style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: center"><div style="width: 100%; box-sizing: border-box; padding: 10px; border-radius: 14px; background: #2b2b2b; border: 1px solid #444444"><div class="screen" style="height: 240px; box-sizing: border-box; border: 2px solid #444444; border-radius: 4px; overflow: hidden; font: 14px/28px monospace; animation: screen 8s infinite">
 <div style="padding: 4px 16px; border-bottom: 1px solid #444444">● terminal</div>
 <div style="padding: 12px 16px"><div style="color: #bbbbbb">$ git add .</div><div style="color: #bbbbbb">$ git commit -m "add glow"</div><div style="display: flex; white-space: pre">$ <span style="display: inline-block; overflow: hidden; width: 20ch; --n: 20ch; animation: type 8s steps(20) infinite">git push origin main</span><span style="opacity: 0; animation: typing 8s infinite">▌</span></div></div>
 </div>
-<div class="screen" style="flex: 1 1 280px; height: 240px; box-sizing: border-box; border: 2px solid #e8b04b; background: #222018; border-radius: 12px; overflow: hidden; font: 14px/28px monospace; animation: screen 8s -4s infinite">
+</div><div style="width: 40px; height: 36px; background: linear-gradient(#333333, #262626)"></div><div style="width: 140px; height: 10px; border-radius: 5px; background: #333333"></div></div>
+<div class="monitor" style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: center"><div style="width: 100%; box-sizing: border-box; padding: 10px; border-radius: 14px; background: #2b2b2b; border: 1px solid #444444"><div class="screen" style="height: 240px; box-sizing: border-box; border: 2px solid #e8b04b; background: #222018; border-radius: 4px; overflow: hidden; font: 14px/28px monospace; animation: screen 8s -4s infinite">
 <div style="padding: 4px 16px; border-bottom: 1px solid #444444">● chat</div>
 <div style="padding: 12px 16px"><div style="color: #bbbbbb">Sam: lunch at noon?</div><div style="color: #bbbbbb">Sam: the usual place</div><div style="display: flex; white-space: pre">You: <span style="display: inline-block; overflow: hidden; width: 12ch; --n: 12ch; animation: type 8s steps(12) -4s infinite">sounds good!</span><span style="animation: typing 8s -4s infinite">▌</span></div></div>
 </div>
+</div><div style="width: 40px; height: 36px; background: linear-gradient(#333333, #262626)"></div><div style="width: 140px; height: 10px; border-radius: 5px; background: #333333"></div></div>
 </div>
 <section style="max-width: 640px; line-height: 1.6"><h2 style="font-size: 20px">The problem</h2><p>With two monitors, your eyes move faster than your keyboard focus. You look over at the other screen, start typing, and the words land in the window you just left.</p><p>Fixing it means reaching for the mouse or Alt-Tabbing every time you switch. This app moves focus to the screen you’re looking at, so you can just type.</p></section>
 
