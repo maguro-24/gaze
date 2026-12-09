@@ -47,7 +47,7 @@ Look at the left or right monitor and the window there gets focus.
 
 Settings are stored in `eyeswitch_config.json`. <!-- TODO: document the keys, e.g. monitor layout, calibration values, sensitivity/dwell time -->
 
-Re-run `setup_window.py` any time you move your monitors or webcam.
+Recalibrate any time you move your monitors or webcam.
 
 ## How it works
 
@@ -57,10 +57,8 @@ Re-run `setup_window.py` any time you move your monitors or webcam.
 | `face_landmarker.task` | MediaPipe face landmark model used by the gaze code |
 | `focus_backend.py` | Takes the gaze result and asks the desktop to focus the right window |
 | `extension.js`, `metadata.json` | GNOME Shell extension that does the actual window focusing, since Wayland doesn't let regular apps do it |
-| `setup_window.py` | First-run setup and calibration UI |
+| `setup_window.py` | Calibration UI |
 | `setup.sh`, `run.sh` | Install and launch scripts |
-
-More detail is in [`docs/`](docs/).
 
 ## Tips for better accuracy
 
@@ -78,7 +76,7 @@ More detail is in [`docs/`](docs/).
 ## Troubleshooting
 
 - **Nothing switches focus:** make sure the GNOME extension is enabled <!-- TODO: add the enable command / extension UUID -->
-- **Wrong monitor chosen:** rerun `setup_window.py` and recalibrate
+- **Wrong monitor chosen:** rerun the calibration
 - **Webcam not found:** check that no other app is using it
 
 ## Contributing
